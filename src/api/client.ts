@@ -11,10 +11,8 @@ import { ApiError, isErrorEnvelope, isRecord } from './errors.ts';
 import { abortReason } from './async.ts';
 import { createMemoryTokenStore } from './session.ts';
 import type { TokenStore } from './session.ts';
-import { createMockFetch } from './mock/transport.ts';
-import type { MockOptions } from './mock/transport.ts';
 
-export type ApiMode = 'mock' | 'http';
+export type ApiMode = 'http';
 export type Fetcher = (
   input: RequestInfo | URL,
   init?: RequestInit,
@@ -26,7 +24,6 @@ export interface ApiClientOptions {
   timeoutMs?: number;
   tokenStore?: TokenStore;
   fetcher?: Fetcher;
-  mock?: MockOptions;
   onUnauthorized?: () => void;
 }
 export interface ApiClient {
@@ -101,8 +98,8 @@ function authResponseIssues(id: ApiId, data: unknown): string[] {
 }
 
 export function createApiClient(options: ApiClientOptions): ApiClient {
-  if (options.mode !== 'mock' && options.mode !== 'http')
-    throw new Error('API mode는 mock 또는 http입니다.');
+  if (options.mode !== 'http')
+    throw new Error('API mode는 http입니다.');
   const base = baseUrl(options.baseUrl ?? '/api/v1');
   const tokens = options.tokenStore ?? createMemoryTokenStore();
   let sessionRevision = 0;
@@ -115,9 +112,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     tokens.set(token);
   };
   const fetcher: Fetcher =
-    options.mode === 'mock'
-      ? createMockFetch(options.mock)
-      : (options.fetcher ?? ((input, init) => globalThis.fetch(input, init)));
+    options.fetcher ?? ((input, init) => globalThis.fetch(input, init));
   const defaultTimeout = options.timeoutMs ?? 30_000;
   if (!Number.isFinite(defaultTimeout) || defaultTimeout <= 0)
     throw new Error('timeoutMs는 양수여야 합니다.');

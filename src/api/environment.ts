@@ -11,9 +11,9 @@ export function createApiClientFromEnv(
   env: ApiEnvironment,
   options: Omit<ApiClientOptions, 'mode' | 'baseUrl'> = {},
 ) {
-  const mode = env.VITE_API_MODE?.trim() || 'mock';
-  if (mode !== 'mock' && mode !== 'http')
-    throw new Error('VITE_API_MODE는 mock 또는 http여야 합니다.');
+  const mode = env.VITE_API_MODE?.trim() || 'http';
+  if (mode !== 'http')
+    throw new Error('VITE_API_MODE는 http여야 합니다.');
   return createApiClient({
     ...options,
     mode,

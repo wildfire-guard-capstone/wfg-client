@@ -20,7 +20,6 @@ import { villageEvacuated, evacuationText } from '../api/screen/incidents';
 import { overviewOfficialStage, overviewStage, overviewCoordinates } from '../api/screen/incident-overview';
 import { retainMapData, mapRenderData, type MapWindow, type MapMarker } from '../api/screen/maps';
 import { createScreenBridge, type ScreenBridge } from '../api/screen/bridge';
-import { screenMockOptions } from '../api/screen/mock-seed';
 import {
   NULL_TEXT,
   displayRing,
@@ -34,9 +33,6 @@ import { calculateRisk } from '../models/risk';
 import { createGeometry } from '../models/geometry';
 import * as maplibregl from 'maplibre-gl';
 import { createScenario } from '../data/scenario';
-import { BOUNDARIES as STATIC_BOUNDARIES } from '../data/boundaries';
-import { OSM_LINES as STATIC_OSM_LINES } from '../data/osmLines';
-import { WATER_SOURCES } from '../data/waterSources';
 import { query, queryAll } from './dom';
 import { bindInfoTips, infoTipHTML, riskInfoHTML } from './info-tip';
 import { createLifecycle } from './lifecycle';
@@ -63,12 +59,12 @@ import type {
 export function createMockRuntime() {
   const lifecycle = createLifecycle();
   const S = createScenario();
-  const apiMode = import.meta.env.VITE_API_MODE;
+  const apiMode = import.meta.env.VITE_API_MODE || 'http';
   const authSession = createAuthSession(apiMode === 'http' ? browserSessionStorage() : undefined);
-  let BOUNDARIES: FeatureCollection = apiMode ? { type: 'FeatureCollection', features: [] } : STATIC_BOUNDARIES;
+  let BOUNDARIES: FeatureCollection = { type: 'FeatureCollection', features: [] };
   // 행정리(MAP-02 admin_villages) — 지도 아이콘과 화선 도달 표시에만 쓴다
   let adminVillages: { id: string; lng: number; lat: number }[] = [];
-  let OSM_LINES: FeatureCollection = apiMode ? { type: 'FeatureCollection', features: [] } : STATIC_OSM_LINES;
+  let OSM_LINES: FeatureCollection = { type: 'FeatureCollection', features: [] };
   if (apiMode) {
     S.villages = []; S.facilities = []; S.shelters = []; S.agencies = []; S.routes = [];
     S.power_line_fallback = { name: '[필요한 정보: 송전선 도형]', coords: [] };
@@ -1101,10 +1097,8 @@ export function createMockRuntime() {
     pick: '#ff6a00',
   };
   const AG_ICON = { fire: 'fire', police: 'police', gov: 'gov', kepco: 'bolt' };
-  const WATER = (apiMode ? [] : WATER_SOURCES || []).map((w, i) => ({
-    ...w,
-    id: `w${i}`,
-  }));
+  // 담수지는 지도 자료 API에 없어 비워 둔다
+  const WATER: { name: string; type: string; lat: number; lng: number; d: number; id: string }[] = [];
 
   let map: maplibregl.Map;
   const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
@@ -5417,19 +5411,6 @@ export function createMockRuntime() {
     events: state.events,
   };
   if (apiMode) {
-    const mock =
-      apiMode === 'mock' ? screenMockOptions(S, computeRisk()) : undefined;
-    if (mock) {
-      const params = new URLSearchParams(location.search);
-      const scenarios = {};
-      for (const id of (params.get('apiEmpty') || '')
-        .split(',')
-        .filter(Boolean))
-        scenarios[id] = 'empty';
-      for (const id of (params.get('apiFail') || '').split(',').filter(Boolean))
-        scenarios[id] = 'unavailable';
-      mock.scenarios = scenarios;
-    }
     const source = createApiDataSource(
       createApiClientFromEnv(
         {
@@ -5437,7 +5418,6 @@ export function createMockRuntime() {
           VITE_API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
         },
         {
-          mock,
           tokenStore: authSession.tokenStore,
           onUnauthorized: () => {
             dataBridge?.expire('인증 정보 만료 또는 무효');
