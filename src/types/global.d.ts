@@ -1,9 +1,9 @@
-import type { createMockRuntime } from '../runtime/createMockRuntime';
+import type { createAppRuntime } from '../runtime/createAppRuntime';
 
 declare global {
   interface Window {
     /** Local demo inspection API retained from v4. */
-    __mock?: Omit<ReturnType<typeof createMockRuntime>, 'dispose' | 'actions'>;
+    __app?: Omit<ReturnType<typeof createAppRuntime>, 'dispose' | 'actions'>;
   }
 }
 export {};

@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const IncidentPanel = memo(function IncidentPanel() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <section id="info-panel" className="side-pane">
       <div className="sp-hd">

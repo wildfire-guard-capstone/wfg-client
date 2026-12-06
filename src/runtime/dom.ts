@@ -1,5 +1,5 @@
 /** Form fields and dynamic content remain controller-owned leaves during the fidelity migration. */
-export type MockElement = HTMLElement & {
+export type AppElement = HTMLElement & {
   value: string;
   disabled: boolean;
   checked: boolean;
@@ -7,10 +7,10 @@ export type MockElement = HTMLElement & {
   _h?: number;
 };
 
-export function query(selector: string): MockElement {
-  return document.querySelector<MockElement>(selector);
+export function query(selector: string): AppElement {
+  return document.querySelector<AppElement>(selector);
 }
 
-export function queryAll(selector: string): MockElement[] {
-  return Array.from(document.querySelectorAll<MockElement>(selector));
+export function queryAll(selector: string): AppElement[] {
+  return Array.from(document.querySelectorAll<AppElement>(selector));
 }

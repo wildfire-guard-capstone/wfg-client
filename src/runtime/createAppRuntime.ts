@@ -56,7 +56,7 @@ import type {
    지도(MapLibre) · 합성 확산 모델 · 규칙 판정 · 대응 제안(진화 7·대피 7) · 근거 열람 · 제안 이력 · AI 어시스턴트(질의·정정, 대본)
    실제 ELMFIRE·RAG·LLM·기상 API는 없다. models/ 계산과 이 컨트롤러의 규칙·템플릿으로 시연한다.
    ===================================================================== */
-export function createMockRuntime() {
+export function createAppRuntime() {
   const lifecycle = createLifecycle();
   const S = createScenario();
   const apiMode = import.meta.env.VITE_API_MODE || 'http';
@@ -2339,7 +2339,7 @@ export function createMockRuntime() {
       h: r.height,
     });
     const others = [
-      ...stage.querySelectorAll<import('./dom').MockElement>(
+      ...stage.querySelectorAll<import('./dom').AppElement>(
         '.fpanel.on, #risk-box.on',
       ),
     ]
@@ -3384,7 +3384,7 @@ export function createMockRuntime() {
         try {
           d.innerHTML = html;
 
-          d.querySelectorAll<import('./dom').MockElement>('.cite').forEach(
+          d.querySelectorAll<import('./dom').AppElement>('.cite').forEach(
             (c) => {
               c.addEventListener('click', () => {
                 showTab('proposal');
@@ -5501,7 +5501,7 @@ export function createMockRuntime() {
     );
     mapSource = source;
   }
-  window.__mock = api;
+  window.__app = api;
   if (!dataBridge) resumeSession();
   let resolveReady!: () => void;
   const ready = new Promise<void>((resolve) => { resolveReady = resolve; });
@@ -5685,7 +5685,7 @@ export function createMockRuntime() {
       Object.values(state.markers).forEach((marker) => marker.remove());
       map?.remove();
       document.body.classList.remove('satmap', 'reporter');
-      if (window.__mock === api) delete window.__mock;
+      if (window.__app === api) delete window.__app;
     },
   };
 }

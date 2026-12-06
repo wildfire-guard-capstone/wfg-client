@@ -1,6 +1,6 @@
 import type { Correction, EventLog } from '../contracts.ts';
 import { ApiError, isRecord } from '../errors.ts';
-import type { MockEvent } from '../../types/domain.ts';
+import type { AppEvent } from '../../types/domain.ts';
 
 export function validateEvents(rows: EventLog[], incidentId?: string): EventLog[] {
   const id = (value: unknown) => typeof value === 'string' && /^[1-9]\d*$/.test(value);
@@ -51,7 +51,7 @@ export interface EventContext {
 }
 
 /** LOG-01 행(최신순) → 화면 행(최신순). 핵심이 아닌 행은 빼거나 다른 행에 합친다. */
-export function eventViews(logs: readonly EventLog[], context: EventContext = {}): MockEvent[] {
+export function eventViews(logs: readonly EventLog[], context: EventContext = {}): AppEvent[] {
   const detail = (log: EventLog) => log.details ?? {};
   // 최초 보고와 같은 트랜잭션(같은 시각)에 저장된 첫 실측 화선은 최초 보고 행에 합친다.
   const reportedAt = new Set(logs.filter((log) => log.action === 'INCIDENT_REPORTED').map((log) => log.created_at));
@@ -125,7 +125,7 @@ export function eventViews(logs: readonly EventLog[], context: EventContext = {}
     }
   }
 
-  const rows: MockEvent[] = [];
+  const rows: AppEvent[] = [];
   for (const log of logs) {
     const shown = view(log);
     if (!shown) continue;

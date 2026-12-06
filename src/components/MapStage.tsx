@@ -1,4 +1,4 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 import { ChatPanel } from './ChatPanel';
 import { EventLogPanel } from './EventLogPanel';
@@ -6,7 +6,7 @@ import { ResourcePanel } from './ResourcePanel';
 import { RiskPanel } from './RiskPanel';
 
 export const MapStage = memo(function MapStage() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="stage">
       <div id="map"></div>

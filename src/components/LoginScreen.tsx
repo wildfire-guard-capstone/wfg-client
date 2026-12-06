@@ -1,10 +1,10 @@
 import { demoAccount } from '../api/demo-accounts';
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 import logo from '../assets/logo.png';
 
 export const LoginScreen = memo(function LoginScreen() {
-  const act = useMockActions();
+  const act = useAppActions();
   const demo = demoAccount(import.meta.env, 'commander');
   const legacy = !import.meta.env.VITE_API_MODE;
   return (

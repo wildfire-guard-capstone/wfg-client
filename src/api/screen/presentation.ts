@@ -208,7 +208,7 @@ export function shortenList(
   });
   return changed ? { text: out.join(' '), names } : null;
 }
-/** 줄인 나열의 「▸ N곳 모두 보기」(누르는 동작은 createMockRuntime renderProposal이 붙인다) */
+/** 줄인 나열의 「▸ N곳 모두 보기」(누르는 동작은 createAppRuntime renderProposal이 붙인다) */
 function listMoreHTML(names: string[], blockId: string): string {
   const label = `▸ ${names.length}곳 모두 보기`;
   return (
@@ -381,7 +381,7 @@ export interface SectionOptions {
   /** Only the S6 on-screen agency table; comparisons and evidence stay complete. */
   agencyPreview?: boolean;
 }
-/** 접기 단추(누르는 동작은 createMockRuntime이 `.fold-toggle`에 붙인다) */
+/** 접기 단추(누르는 동작은 createAppRuntime이 `.fold-toggle`에 붙인다) */
 const foldToggle = (open: boolean, text: string) =>
   '<button type="button" class="fold-toggle" aria-expanded="' +
   open +

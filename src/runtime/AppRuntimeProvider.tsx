@@ -9,13 +9,13 @@ import {
   type PropsWithChildren,
   type RefObject,
 } from 'react';
-import { createMockRuntime } from './createMockRuntime';
+import { createAppRuntime } from './createAppRuntime';
 
-type Runtime = ReturnType<typeof createMockRuntime>;
+type Runtime = ReturnType<typeof createAppRuntime>;
 type Actions = Runtime['actions'];
 const RuntimeContext = createContext<RefObject<Runtime | null> | null>(null);
 
-export function MockRuntimeProvider({ children }: PropsWithChildren) {
+export function AppRuntimeProvider({ children }: PropsWithChildren) {
   const runtimeRef = useRef<Runtime | null>(null);
   useLayoutEffect(() => {
     const root = document.getElementById('root')!;
@@ -24,7 +24,7 @@ export function MockRuntimeProvider({ children }: PropsWithChildren) {
     const previousVisibility = root.style.visibility;
     if (restoring) { root.style.visibility = 'hidden'; root.setAttribute('aria-busy', 'true'); }
     let active = true;
-    const runtime = createMockRuntime();
+    const runtime = createAppRuntime();
     void runtime.ready.finally(() => {
       if (!active || !restoring) return;
       root.style.visibility = previousVisibility;
@@ -51,9 +51,9 @@ export function MockRuntimeProvider({ children }: PropsWithChildren) {
 }
 
 /** React events call typed actions; MapLibre and the preserved demo controller own their DOM leaves. */
-export function useMockActions() {
+export function useAppActions() {
   const runtime = useContext(RuntimeContext);
-  if (!runtime) throw new Error('MockRuntimeProvider is required.');
+  if (!runtime) throw new Error('AppRuntimeProvider is required.');
   return useCallback(
     <K extends keyof Actions>(name: K, ...args: Parameters<Actions[K]>) => {
       const handler = runtime.current?.actions[name] as (

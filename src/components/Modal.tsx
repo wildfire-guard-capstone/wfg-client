@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const Modal = memo(function Modal() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div
       id="modal-bg"

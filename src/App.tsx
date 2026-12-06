@@ -6,11 +6,11 @@ import { MapStage } from './components/MapStage';
 import { AdminScreen } from './components/AdminScreen';
 import { Modal } from './components/Modal';
 import { Notifications } from './components/Notifications';
-import { MockRuntimeProvider } from './runtime/MockRuntimeProvider';
+import { AppRuntimeProvider } from './runtime/AppRuntimeProvider';
 
 export default function App() {
   return (
-    <MockRuntimeProvider>
+    <AppRuntimeProvider>
       <LoginScreen />
       <AppHeader />
       <MapToolbar />
@@ -21,6 +21,6 @@ export default function App() {
       <AdminScreen />
       <Modal />
       <Notifications />
-    </MockRuntimeProvider>
+    </AppRuntimeProvider>
   );
 }

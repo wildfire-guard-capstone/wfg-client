@@ -1,9 +1,9 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 import logo from '../assets/logo.png';
 
 export const AdminScreen = memo(function AdminScreen() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="admin-screen">
       <header

@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const EventLogPanel = memo(function EventLogPanel() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="log-panel" className="fpanel">
       <div className="fhd">

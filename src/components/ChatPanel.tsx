@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const ChatPanel = memo(function ChatPanel() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="chat-panel" className="fpanel">
       <div className="fhd">

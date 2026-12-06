@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const IncidentDrawer = memo(function IncidentDrawer() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="inc-drawer">
       <div className="sp-hd">

@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const ResourcePanel = memo(function ResourcePanel() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="left-panel" className="fpanel">
       <div className="fhd">

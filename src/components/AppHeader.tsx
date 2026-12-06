@@ -1,9 +1,9 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 import logo from '../assets/logo.png';
 
 export const AppHeader = memo(function AppHeader() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <header id="top1">
       <div className="sys">

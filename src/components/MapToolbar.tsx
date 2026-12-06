@@ -1,8 +1,8 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 
 export const MapToolbar = memo(function MapToolbar() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <div id="top2">
       <div className="lg">

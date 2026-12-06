@@ -172,7 +172,7 @@ export interface IncidentState {
   riskStatus?: string;
   riskComputedAt?: Date;
 }
-export interface MockEvent {
+export interface AppEvent {
   t: string;
   kind: string;
   text: string;
@@ -188,7 +188,7 @@ export interface AppState {
   playing: boolean;
   timer: number | null;
   wind: { ms: number; dir: number };
-  events: MockEvent[];
+  events: AppEvent[];
   chatCtx: string | null;
   corrMode: boolean;
   sat: boolean;

@@ -1,11 +1,11 @@
-import { useMockActions } from '../runtime/MockRuntimeProvider';
+import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
 import { IncidentDrawer } from './IncidentDrawer';
 import { IncidentPanel } from './IncidentPanel';
 import { ReporterPanel } from './ReporterPanel';
 
 export const Sidebar = memo(function Sidebar() {
-  const act = useMockActions();
+  const act = useAppActions();
   return (
     <aside id="side">
       <div id="side-rail">
