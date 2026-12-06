@@ -1,14 +1,14 @@
 import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 export const AppHeader = memo(function AppHeader() {
   const act = useAppActions();
   return (
     <header id="top1">
       <div className="sys">
-        <img className="logo" src={logo} alt="정부 상징" />
-        <span className="org">{'산림청'}</span>
+        <img className="logo" src={logo} alt="Wildfire Guard" />
+        <span className="org">{'Wildfire Guard'}</span>
         <span className="vsep"></span>
         {'산불 대응 AI 의사결정 지원 시스템 '}
       </div>

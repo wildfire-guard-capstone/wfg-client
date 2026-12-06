@@ -1,7 +1,7 @@
 import { demoAccount } from '../api/demo-accounts';
 import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 export const LoginScreen = memo(function LoginScreen() {
   const act = useAppActions();
@@ -9,10 +9,10 @@ export const LoginScreen = memo(function LoginScreen() {
   return (
     <div id="login-overlay">
       <div className="lg-top">
-        <img className="lg-logo" src={logo} alt="정부 상징" />
+        <img className="lg-logo" src={logo} alt="Wildfire Guard" />
         <div className="lg-org">
-          <b>{'산림청'}</b>
-          <span>{'Korea Forest Service'}</span>
+          <b>{'Wildfire Guard'}</b>
+          <span>{'산불 대응 지원'}</span>
         </div>
         <span className="lg-sep"></span>
         <div className="lg-sys">
@@ -27,17 +27,16 @@ export const LoginScreen = memo(function LoginScreen() {
             </b>
             {' KST'}
           </span>
-          <span>{'고객센터 1588-4370'}</span>
         </div>
       </div>
       <div className="lg-body">
         <div className="lg-card">
           <div className="lg-left">
             <div className="lg-mark">
-              <img src={logo} alt="정부 상징" />
+              <img src={logo} alt="Wildfire Guard" />
               <div>
-                <b>{'산림청'}</b>
-                <span>{'Korea Forest Service'}</span>
+                <b>{'Wildfire Guard'}</b>
+                <span>{'산불 대응 지원'}</span>
               </div>
             </div>
             <h2>{'산불 대응 AI 의사결정 지원 시스템'}</h2>
@@ -123,10 +122,7 @@ export const LoginScreen = memo(function LoginScreen() {
         </div>
       </div>
       <div className="lg-foot">
-        <span>
-          {'(35208) 대전광역시 서구 청사로 189 정부대전청사 · 산림청'}
-        </span>
-        <span>{'Copyright © Korea Forest Service. All rights reserved.'}</span>
+        <span>{'Copyright © Wildfire Guard. All rights reserved.'}</span>
       </div>
     </div>
   );

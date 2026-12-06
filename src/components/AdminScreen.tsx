@@ -1,6 +1,6 @@
 import { useAppActions } from '../runtime/AppRuntimeProvider';
 import { memo } from 'react';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 export const AdminScreen = memo(function AdminScreen() {
   const act = useAppActions();
@@ -41,7 +41,7 @@ export const AdminScreen = memo(function AdminScreen() {
               fontSize: '16px',
             }}
           >
-            {'산림청'}
+            {'Wildfire Guard'}
           </span>
           <span
             style={{
