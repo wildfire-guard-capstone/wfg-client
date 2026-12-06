@@ -1,7 +1,7 @@
 import { riskVarDescription } from '../api/screen/risk-descriptions';
 
 /**
- * 요소별 지표의 ⓘ 말풍선(11/25). 마우스를 올리면(또는 키보드로 고르면) 변수 설명이 작게 뜨고,
+ * 요소별 지표의 ⓘ 말풍선. 마우스를 올리면(또는 키보드로 고르면) 변수 설명이 작게 뜨고,
  * 떼면 사라진다. 모달이 스크롤 영역이라 말풍선은 body에 하나만 두고 화면 좌표(fixed)로 띄운다.
  */
 const escapeHTML = (s: string) =>

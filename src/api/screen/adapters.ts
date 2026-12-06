@@ -100,14 +100,14 @@ export function incidentView(
       phone: raw.reporter_phone ?? '',
     },
     reported_by: raw.reported_by,
-    // 기관별 접수 기록(11/23). 화면은 접수 시각을 시:분으로 보여 준다
+    // 기관별 접수 기록. 화면은 접수 시각을 시:분으로 보여 준다
     intake: (raw.intake_records ?? []).map((r) => ({
       org: r.org_name,
       at: localHourMinute(r.received_at),
       channel: r.channel ?? '',
     })),
     // 기존 데모의 공식 발령 필드는 서버에 없다. 화면 '공식 단계'는 overviewStage(raw)가
-    // 예측 때 판정한 current_stage로 그린다(QA 3-1)
+    // 예측 때 판정한 current_stage로 그린다
     official_stage: NULL_TEXT,
     alert_level: NULL_TEXT,
     perimeters: perimeters
@@ -223,8 +223,7 @@ export function resourceCounts(summary: C.ResourceSummary | null) {
   return output;
 }
 
-// HTTP proposal cards use the API's twelve codes directly. The separate legacy
-// demo catalogue is never used to fabricate missing HTTP response items.
+// 제안 카드는 API의 열두 항목 코드를 그대로 쓴다. 응답에 없는 항목을 화면 쪽 목록으로 채우지 않는다.
 export const UI_TO_API_ITEM = Object.fromEntries(
   PROPOSAL_CODES.map(code => [code, code]),
 ) as Record<string, C.ItemCode | undefined>;
@@ -289,7 +288,7 @@ export function proposalView(
             ...block.rows.map((row) => row.join(' · ')),
           ];
         if (block.type === 'list') return block.rows.map((row) => row.text);
-        // 소제목 형식(2026-11-24): 판단 근거는 문장마다 출처 번호를 붙여(출처 창이 그 문장을 찾는다), 자세히 보기는 펼쳐서
+        // 소제목 형식: 판단 근거는 문장마다 출처 번호를 붙여(출처 창이 그 문장을 찾는다), 자세히 보기는 펼쳐서
         if (block.type === 'basis')
           return block.sentences.map((s) => s.text + cited(s.evidence));
         if (block.type === 'detail') return block.blocks.flatMap(lines);
@@ -422,7 +421,7 @@ const SCREEN_VAR_KEY: Record<string, string> = {
   vulnerable_population: 'vuln',
   fire_station_distance: 'fire_st',
 };
-// Numeric server units are preserved in risk-units.ts; strings keep their original text.
+// Numeric server units are preserved in risk-units.ts; strings keep their server text.
 const apiAxis = (key: string) => (key === 'infra' ? 'infrastructure' : key);
 const screenAxis = (key: string) => (key === 'infrastructure' ? 'infra' : key);
 
@@ -452,7 +451,7 @@ export function riskView(raw: C.Risk | null, scenario: Scenario): RiskResult {
         reason: f.reason, source: f.source, valueAt: f.value_at, included: f.included,
         w: f.weight,
         mode: f.code === 'aspect' && typeof f.raw_value !== 'number' ? '' : meta?.mode ?? '',
-        // 취약계층 수는 리 인구를 주택 비율로 나눈 추정이라 소수가 나온다 — 사람 수는 정수로 보인다(QA 3-12)
+        // 취약계층 수는 리 인구를 주택 비율로 나눈 추정이라 소수가 나온다 — 사람 수는 정수로 보인다
         value: f.code === 'vulnerable_population' && typeof f.raw_value === 'number' ? Math.round(f.raw_value) : f.raw_value,
         grade: f.grade,
         wn: f.included ? (den > 0 ? f.weight / den : null) : 0,

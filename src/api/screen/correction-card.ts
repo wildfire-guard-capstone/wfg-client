@@ -1,4 +1,4 @@
-/** 상황 정정 확인 카드의 줄(2026-11-25): 서버 값(false · true · deployed)을 우리말로 보인다. */
+/** 상황 정정 확인 카드의 줄: 서버 값(false · true · deployed)을 우리말로 보인다. */
 import type { CorrectionChange } from '../contracts.ts';
 
 const VILLAGE: Record<string, string> = {

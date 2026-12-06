@@ -17,7 +17,7 @@ export function incidentListRow(summary: IncidentSummary, detail?: Incident) {
 
 export function incidentDetailsView(raw: Incident, perimeters: Perimeter[]) {
   const view = incidentView(raw, perimeters);
-  // QA 2-4: 신고 내용·신고자 칸은 선택 항목이라 null은 '없음'이다. 입력칸에 안내 문구를 값으로 넣지 않는다
+  // 신고 내용·신고자 칸은 선택 항목이라 null은 '없음'이다. 입력칸에 안내 문구를 값으로 넣지 않는다
   view.report_text = raw.report_text ?? '';
   view.caller = {
     org: raw.reporter_org ?? '',
@@ -32,7 +32,7 @@ export interface IncidentDirectory {
   details: Map<string, Remote<Incident>>;
 }
 
-/** HTTP facts are joined by ID. Legacy demo data alone uses village names. */
+/** 서버 자료는 ID로 잇는다. 화면 초기 데이터만 마을 이름으로 잇는다. */
 export function villageEvacuated(
   incident: ReturnType<typeof incidentView>,
   id: string,

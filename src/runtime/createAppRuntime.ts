@@ -51,10 +51,10 @@ import type {
 } from '../types/domain';
 
 /* =====================================================================
-   산불 대응 AI 의사결정 지원 시스템 — v4 동작 보존용 TypeScript 컨트롤러
+   산불 대응 AI 의사결정 지원 시스템 — 화면 동작 모듈
    요구사항분석서 유스케이스(UC-AUTH-01, UC-REPORT-01, UC-SIT-01~03, UC-PRED-01~02, UC-PROP-01~04, UC-QA-01~02, UC-ADMIN-01~02) 기준.
-   지도(MapLibre) · 합성 확산 모델 · 규칙 판정 · 대응 제안(진화 7·대피 7) · 근거 열람 · 제안 이력 · AI 어시스턴트(질의·정정, 대본)
-   실제 ELMFIRE·RAG·LLM·기상 API는 없다. models/ 계산과 이 컨트롤러의 규칙·템플릿으로 시연한다.
+   지도(MapLibre) · 확산 예측 표시 · 위험도 · 대응 제안서 · 출처 열람 · 제안 이력 · AI 어시스턴트(질의·정정) · 관리자.
+   데이터는 서버 API(src/api)에서 받는다.
    ===================================================================== */
 export function createAppRuntime() {
   const lifecycle = createLifecycle();
@@ -2478,7 +2478,7 @@ export function createAppRuntime() {
     const I = inc();
     $('#hdr-user').innerHTML =
       `<b>${esc(state.user)}</b> · ${ROLE_LABEL[state.role] || ''}(${PERM_LABEL[state.role] || ''})`;
-    // 산불명 대신 발생 장소로 산불을 가리킨다(QA 2-1). 길면 잘리므로 전체는 title로
+    // 산불명 대신 발생 장소로 산불을 가리킨다. 길면 잘리므로 전체는 title로
     $('#ip-name').textContent = I.addr;
     $('#ip-name').title = I.addr;
     $('#ip-badge').innerHTML = stBadge(I.status);
@@ -2573,7 +2573,7 @@ export function createAppRuntime() {
       ? parts.map(esc).join(' · ')
       : '<span class="muted">미확인</span>';
   }
-  // 공식 단계(QA 3-1): API 모드는 확산 예측 때 서버 규칙 엔진이 판정해 저장한 현재 단계(INC-03 current_stage).
+  // 공식 단계: API 모드는 확산 예측 때 서버 규칙 엔진이 판정해 저장한 현재 단계(INC-03 current_stage).
   // 첫 예측 전에는 「판정 전」, 예측 뒤 새 실측 화선이 들어와 재예측이 필요하면 「(직전 예측 기준)」을 붙인다
   function stageHTML(I) {
     if (!dataBridge) return esc(overviewOfficialStage(I.official_stage));
@@ -2670,7 +2670,7 @@ export function createAppRuntime() {
         ? warnHTML('확산 예측 정보를 가져오지 못했습니다')
         : '';
     // 버튼이 비활성인 이유를 옆에 작은 글씨로 알리고, 새 실측 화선이 보고되어 예측이 낡았으면 버튼 옆에 「재예측 필요」를 띄운다.
-    // 이미 예측이 있을 때만 띄운다(QA 3-2): 서버 needs_reprediction은 첫 예측 전에도 true다
+    // 이미 예측이 있을 때만 띄운다: 서버 needs_reprediction은 첫 예측 전에도 true다
     const cp = curPerim(I),
       stale = !!st.stale && predicted && !closed && !state.predicting;
     $('#pred-note').innerHTML = closed
@@ -2727,14 +2727,14 @@ export function createAppRuntime() {
       : `<span>${numberText(rk.score, 2)}</span>`;
     if ($('#risk-pop').classList.contains('on')) renderRiskPop();
   }
-  // risk-2 묶음 머리 줄: 위해 H(기상·지형·연료·규모) · 노출 X(인프라·노출). 뜻은 ⓘ에 마우스를 올리면(11/27)
+  // risk-2 묶음 머리 줄: 위해 H(기상·지형·연료·규모) · 노출 X(인프라·노출). 뜻은 ⓘ에 마우스를 올리면 보인다
   function riskGroupRow(rk: RiskResult, group: 'H' | 'X', cols: number) {
     const label = group === 'H' ? '위해 H' : '노출 X';
     const score = group === 'H' ? rk.hazard : rk.exposure;
     const desc = group === 'H' ? '불이 얼마나 위험한가' : '사람·집이 얼마나 걸리는가';
     return `<tr class="rk-grp"><td colspan="${cols - 1}"><b>${label}</b>${infoTipHTML(desc, label)}</td><td class="num">${riskChip(score ?? null)}</td></tr>`;
   }
-  // risk-2: 요소 표에 묶음 머리 줄(위해 H · 노출 X)을 덧붙인다(기존 표 마크업은 그대로). 계산식 줄은 11/27에 뺐다
+  // risk-2: 요소 표에 묶음 머리 줄(위해 H · 노출 X)을 덧붙인다(기존 표 마크업은 그대로)
   function addRiskGroups(body: HTMLElement, rk: RiskResult) {
     rk.factors.forEach((f, i) => {
       if (!f.group || f.group === rk.factors[i - 1]?.group) return;
@@ -2815,7 +2815,7 @@ export function createAppRuntime() {
     );
     $('#modal').classList.add('wide');
     $('#modal').scrollTop = 0;
-    bindInfoTips(); // ⓘ에 마우스를 올리면 변수 설명(11/25)
+    bindInfoTips(); // ⓘ에 마우스를 올리면 변수 설명
     if (rk.hazard !== undefined) {
       // R = √(H × X): 가중치는 묶음마다 합 1이라 전체 합을 보이지 않는다
       const foot = $('#modal .rv tfoot tr');
@@ -2922,11 +2922,11 @@ export function createAppRuntime() {
             return `<span class="ev"><span class="cite" data-b="${b.id}" data-k="${e.k}">${e.k}</span> ${esc(c.doc)} ${esc(c.page)} ${esc(c.section)}</span>`;
           })
           .join('') || (dataBridge ? NULL_TEXT : '—');
-      // API 제안서 카드(2026-11-18): 처음엔 펼친 채, 머리(▶)를 누르면 카드 전체가 접힌다.
+      // API 제안서 카드: 처음엔 펼친 채, 머리(▶)를 누르면 카드 전체가 접힌다.
       // 판정 이유 · 근거는 카드 안 「판정 이유 · 근거」 접기로(근거 번호 누르기는 그대로), 「이 항목 질문」 단추는 두지 않는다
       const api = Boolean(b.apiSections);
-      // 소제목 형식(서버 2026-11-24 BLUF): 제안 → 현황 → 판단 근거 → 출처 → 누락된 정보. 출처 = 카드의 근거 원문 목록
-      // (파란 네모 번호, 누르면 오른쪽 출처 창), 판정 이유 줄은 두지 않는다(목업 · 사용자 형식)
+      // 소제목 형식: 제안 → 현황 → 판단 근거 → 출처 → 누락된 정보. 출처 = 카드의 근거 원문 목록
+      // (파란 네모 번호, 누르면 오른쪽 출처 창), 판정 이유 줄은 두지 않는다
       const bluf = api && b.apiSections.some((s) => s.kind);
       const sources = `<div class="card-basis card-sources fold" role="group" aria-label="출처"><button type="button" class="fold-toggle" aria-expanded="false">출처</button><div class="fold-body"><div class="src-list">${evid}</div></div></div>`;
       const basis = `<div class="detail">
@@ -2979,7 +2979,7 @@ export function createAppRuntime() {
         details.querySelector('summary').textContent = details.open ? '접기' : details.dataset.more;
       });
     });
-    // 문장 속 긴 이름 나열(「앞 3개 등 N곳」)의 「N곳 모두 보기」(2026-11-24 사용자 「가독성」)
+    // 문장 속 긴 이름 나열(「앞 3개 등 N곳」)의 「N곳 모두 보기」
     $$('#cards .list-toggle').forEach((b) =>
       b.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2992,7 +2992,7 @@ export function createAppRuntime() {
     $$('#cards .chg-tag').forEach((t) =>
       t.addEventListener('click', (e) => {
         e.stopPropagation();
-        // 이전 버전이 목록에만 있고 내용을 아직 불러오지 않았으면 먼저 불러온다(2026-11-24: 이전 쪽이 「발동하지 않음」으로 나왔음)
+        // 이전 버전이 목록에만 있고 내용을 아직 불러오지 않았으면 먼저 불러온다(이전 쪽이 「발동하지 않음」으로 보이지 않게)
         if (dataBridge && prevRun && prevRun.apiLoaded === false) {
           void dataBridge.loadRun(prevRun).then((loaded) => {
             if (loaded) showItemDiff(loaded, run, t.dataset.chg);
@@ -3013,7 +3013,7 @@ export function createAppRuntime() {
       c.addEventListener('click', (e) => {
         e.stopPropagation();
         openEvidence(run, c.dataset.b, Number(c.dataset.k));
-        // 이름(2026-11-24 사용자): 근거 → 출처. openEvidence는 원본 보존 대상이라 제목만 여기서 바꾼다
+        // 화면 이름은 「출처」. openEvidence는 그대로 두고 제목만 여기서 바꾼다
         const t = $('#ev-title');
         if (t) t.textContent = t.textContent.replace(/^근거 — /, '출처 — ');
         // 소제목 형식 카드: 창 위 「그 문장」 = 실제로 누른 문장(판단 근거 문장 · 제안 문장). openEvidence는 글에서
@@ -3212,7 +3212,7 @@ export function createAppRuntime() {
         });
       });
     });
-    // 비교 창 안의 접기 · 「모두 보기」(한쪽에만 있는 항목은 카드처럼 접힌 채 그려진다 — 2026-11-24: 눌러도 펼쳐지지 않았음)
+    // 비교 창 안의 접기 · 「모두 보기」(한쪽에만 있는 항목은 카드처럼 접힌 채 그려진다 — 눌러서 펼친다)
     $$('#modal-body .fold-toggle').forEach((t) => {
       t.onclick = (e) => {
         e.stopPropagation();
@@ -4104,7 +4104,7 @@ export function createAppRuntime() {
     $$('#rep-panel .invalid').forEach((el) => el.classList.remove('invalid'));
     if (map && state.markers['pick']) {
       const el = state.markers['pick'].getElement();
-      // QA 2-6: 저장된 산불의 발화 위치는 '발화점', 새 보고에서 고르는 중일 때만 '입력 중'
+      // 저장된 산불의 발화 위치는 '발화점', 새 보고에서 고르는 중일 때만 '입력 중'
       const label = el.querySelector('.lb');
       if (label) label.textContent = I ? '발화점' : '발화 위치(입력 중)';
       if (I) {
@@ -4310,7 +4310,7 @@ export function createAppRuntime() {
       name: $('#rep-cname').value.trim(),
       phone: $('#rep-cphone').value.trim(),
     };
-    // QA 2-4: 신고 기관명과 신고자 성명 중 하나는 꼭 받는다
+    // 신고 기관명과 신고자 성명 중 하나는 꼭 받는다
     mark('#rep-cname', !!(caller.org || caller.name), '신고 기관명·신고자 성명 중 하나');
     $('#rep-corg').classList.toggle('invalid', !(caller.org || caller.name));
     // 연락처는 비워 둘 수 있으나, 적었다면 숫자·하이픈(가린 번호는 *) 형식만 받는다
@@ -4426,7 +4426,7 @@ export function createAppRuntime() {
   }
 
   // ------------------------------------------------------------------ 전산 관리자 (UC-ADMIN-01 계정·권한 관리 · UC-ADMIN-02 진화자원 데이터 관리)
-  // 계정 발급은 이름·소속·권한만 입력하고 아이디·초기 비밀번호는 시스템이 만든다(시연용 프로토타입의 편의 방식).
+  // 계정 발급은 이름·소속·권한만 입력하고 아이디·초기 비밀번호는 시스템이 만든다.
   // 발급·변경할 수 있는 권한은 조작·열람·보고이며, 관리 권한 계정은 설치 시 사전 발급한다.
   const ISSUABLE = ['commander', 'viewer', 'reporter'];
   const ID_PREFIX = { commander: 'cmd', viewer: 'view', reporter: 'rep' };
@@ -4745,7 +4745,7 @@ export function createAppRuntime() {
     $('#admin-screen').classList.toggle('on', r === 'admin');
     document.body.classList.toggle('reporter', r === 'reporter');
   }
-  // 사용자 구분을 바꾸면 그 구분의 시연 계정(발급 상태 첫 계정)을 자동으로 채운다(목업 편의)
+  // 사용자 구분을 바꾸면 그 구분의 시연 계정(발급 상태 첫 계정)을 자동으로 채운다
   function fillDemoAccount() {
     const role = $('#login-role').value;
     if (apiMode) {
@@ -4769,7 +4769,7 @@ export function createAppRuntime() {
     }
   }
   // 로그인 세션을 탭에 저장하고 새로고침 시 복원한다.
-  // 발표용 목업에는 시간에 따른 자동 만료를 적용하지 않는다.
+  // 시간에 따른 자동 만료는 적용하지 않는다.
   const LOCK_AFTER = 5,
     TOKEN_KEY = 'wf-mock-token';
   const LOCK_MSG = '계정이 잠겼습니다. 전산 관리자에게 문의하십시오.';
@@ -5113,7 +5113,7 @@ export function createAppRuntime() {
     });
     $$('#inc-list .muted').forEach((element) => {
       if (element.textContent === '미확인') {
-        // Keep this narrow column's original compact empty state.
+        // Keep this narrow column's compact empty state.
         element.title = '[필요한 정보: 산불 발생 시각]';
       }
     });
@@ -5303,7 +5303,7 @@ export function createAppRuntime() {
 
   lifecycle.listen(window, 'resize', syncAppLayout);
   syncAppLayout();
-  // 왼쪽 창 너비 조절(2026-11-24 사용자): 창 오른쪽 가장자리 손잡이를 끌어 넓히고 좁힌다(키보드 ← →, 두 번 누르면 원래 너비).
+  // 왼쪽 창 너비 조절: 창 오른쪽 가장자리 손잡이를 끌어 넓히고 좁힌다(키보드 ← →, 두 번 누르면 원래 너비).
   // 안의 카드 · 표는 너비에 맞춰 다시 흐른다. 너비는 이 브라우저에만 기억한다(저장소가 없어도 동작)
   function installSideResize() {
     const side = $('#side');

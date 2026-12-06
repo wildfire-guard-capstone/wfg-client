@@ -48,7 +48,7 @@ export interface ScreenHost {
   reportForm: (id: string | null) => void;
   admin: () => void;
   notice: (message: string) => void;
-  /** 성공 안내(아래쪽 알림). 빨간 경고(notice)는 실패·주의에만 쓴다(QA 2-3). */
+  /** 성공 안내(아래쪽 알림). 빨간 경고(notice)는 실패·주의에만 쓴다. */
   toast?: (message: string) => void;
   loginError: (message: string) => void;
   loginBusy: (busy: boolean) => void;
@@ -854,7 +854,7 @@ export function createScreenBridge(
       }
     });
   }
-  // ── 제안서 만들기(예측과 다른 묶음, 11/24) ──────────────────────────
+  // ── 제안서 만들기(예측과 다른 묶음) ──────────────────────────
   const proposalRunning = (id: string) => proposalJobs.get(id)?.status === 'RUNNING';
   function blockedByProposal(id: string, what: string) {
     if (!proposalRunning(id)) return false;
@@ -1079,7 +1079,7 @@ export function createScreenBridge(
   }
   /**
    * 버전 목록에만 있는 이전 버전(versionView, apiLoaded false)의 내용을 불러와 채운다 — 보는 버전은 바꾸지 않는다.
-   * 「변경」 태그의 항목 비교가 쓴다(2026-11-24: 불러오지 않은 이전 버전이라 이전 쪽이 「발동하지 않음」으로 나왔다).
+   * 「변경」 태그의 항목 비교가 쓴다(불러오지 않은 이전 버전을 「발동하지 않음」으로 보이지 않게).
    */
   async function loadRun(run: ScreenRun): Promise<ScreenRun | null> {
     if (run.apiLoaded !== false) return run;
@@ -1395,10 +1395,10 @@ export function createScreenBridge(
             throw new Error('국내 발화 위치 좌표를 입력해주세요.');
           if (!input('rep-addr') || !input('rep-report') || !input('rep-cphone'))
             throw new Error('발생 장소·접수 일시·연락처가 필요합니다.');
-          // QA 2-4: 신고 기관명과 신고자 성명 중 하나는 꼭 받는다
+          // 신고 기관명과 신고자 성명 중 하나는 꼭 받는다
           if (!input('rep-corg') && !input('rep-cname'))
             throw new Error('신고 기관명과 신고자 성명 중 하나는 입력해주세요.');
-          // 기관별 접수 기록(11/23): 화면은 시:분만 받으므로 날짜는 신고 접수 일시를 따른다
+          // 기관별 접수 기록: 화면은 시:분만 받으므로 날짜는 신고 접수 일시를 따른다
           const intakeRecords = rp.intake.map((r) => ({
             org_name: r.org,
             received_at: new Date(`${input('rep-report').slice(0, 10)}T${r.at}`).toISOString(),

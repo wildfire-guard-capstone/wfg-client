@@ -1,6 +1,6 @@
 /**
- * 위험도 변수 설명(요소별 지표 ⓘ 말풍선, 11/25). 서버 변수 코드(RiskFactor.code) 기준.
- * 「무엇인가 · 왜 위험과 관계있나 · 어떻게 구했나」를 짧게. 기준: wfg-docs 위험도-정리.md(risk-3, 22개).
+ * 위험도 변수 설명(요소별 지표 ⓘ 말풍선). 서버 변수 코드(RiskFactor.code) 기준.
+ * 「무엇인가 · 왜 위험과 관계있나 · 어떻게 구했나」를 짧게. 서버 위험도 변수 22개 기준.
  */
 export const RISK_VAR_DESCRIPTIONS: Record<string, string> = {
   // 지형
@@ -53,7 +53,7 @@ export const RISK_VAR_DESCRIPTIONS: Record<string, string> = {
     '예측 범위(P5)와 그 바깥 1 km 안의 주택 수(동)입니다. 10배마다 1등급씩 오릅니다.',
 };
 
-/** 목업(시나리오) 변수 키 → 서버 코드. 실서비스(http)는 서버 코드가 그대로 온다 */
+/** 화면 초기 데이터의 변수 키 → 서버 코드. 서버 응답은 서버 코드가 그대로 온다 */
 const SCREEN_TO_CODE: Record<string, string> = {
   slope: 'slope_up', elev: 'elevation', water: 'water_distance', load: 'fuel_load',
   species: 'forest_type', depth: 'surface_fuel_depth', age: 'stand_age', cht: 'canopy_height',

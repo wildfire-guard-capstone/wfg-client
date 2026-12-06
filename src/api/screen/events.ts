@@ -11,7 +11,7 @@ export function validateEvents(rows: EventLog[], incidentId?: string): EventLog[
   return rows;
 }
 
-// 이벤트 로그 화면(QA): 지휘권자가 「누가 언제 무엇을 했고 화선·예측·제안서가 어떻게 바뀌었나」를
+// 이벤트 로그 화면: 지휘권자가 「누가 언제 무엇을 했고 화선·예측·제안서가 어떻게 바뀌었나」를
 // 보도록 핵심 이벤트만 한 조작 = 한 줄로 보인다. 서버는 action 코드·details만 주고 구분·문장은
 // 화면이 만든다(DB 설계 event_logs). 목록에 없는 action은 숨긴다.
 
@@ -105,7 +105,7 @@ export function eventViews(logs: readonly EventLog[], context: EventContext = {}
       }
       case 'PROPOSAL_FAILED': {
         const message = text(d.message);
-        // 정정이 없으면 예측 뒤 첫 제안서 생성(두 묶음, 11/24)
+        // 정정이 없으면 예측 뒤 첫 제안서 생성(예측과 다른 묶음)
         const what = 'correction_id' in d && d.correction_id === null ? '대응 제안 생성 실패' : '대응 제안 재생성 실패';
         return { kind: '제안', text: message ? `${what} — ${message}` : what };
       }

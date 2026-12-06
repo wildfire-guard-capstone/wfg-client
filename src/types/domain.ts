@@ -87,7 +87,7 @@ export interface RulesResult {
   injuries?: string[];
 }
 export interface ProposalBlock {
-  /** API data mapping only; original card layout stays unchanged. */
+  /** API 데이터 연결용. 카드 배치는 바꾸지 않는다. */
   apiMissing?: boolean;
   apiItemCode?: string;
   apiSections?: import('../api/contracts').ProposalSection[];

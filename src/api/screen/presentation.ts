@@ -39,13 +39,13 @@ export const stateText = (state: DataState, subject: string) =>
     partial: `${subject} 일부 제공`,
     loading: `${subject} 불러오는 중…`,
   })[state];
-/** 예측과 따로 만드는 제안서의 상태(두 묶음, 11/24). none = 안내할 것 없음.
+/** 예측과 따로 만드는 제안서의 상태. none = 안내할 것 없음.
  * reprediction = 새 화선이 보고돼 다시 만들기보다 예측이 먼저 */
 export interface ProposalJobView {
   state: 'none' | 'running' | 'failed';
   reprediction: boolean;
 }
-/** 대응제안 탭의 안내. 문구는 한 줄만 둔다(사용자 11/24): 준비 중 · 실패(다시 생성) · 재예측 */
+/** 대응제안 탭의 안내. 문구는 한 줄만 둔다: 준비 중 · 실패(다시 생성) · 재예측 */
 export function proposalJobHTML(job: ProposalJobView) {
   if (job.state === 'none') return '';
   if (job.state === 'running')
@@ -63,7 +63,7 @@ export const escapeHTML = (value: unknown) =>
       ]!,
   );
 /** Only br tokens become line breaks. Every other server tag remains escaped text.
- *  규칙 엔진 목록의 굵게 표기(`**괴산리**`)는 굵은 글씨로, 짝이 맞지 않는 `**`는 지운다(2026-11-17). */
+ *  규칙 엔진 목록의 굵게 표기(`**괴산리**`)는 굵은 글씨로, 짝이 맞지 않는 `**`는 지운다. */
 export function richText(value: unknown, blockId?: string): string {
   const escaped = escapeHTML(
     String(value ?? '').replace(/<br\s*\/?\s*>/gi, '\n'),
@@ -158,7 +158,7 @@ function splitTop(text: string, sep: RegExp): string[] {
   out.push(text.slice(start));
   return out;
 }
-const LIST_MIN = 6; // 이름이 이만큼 넘게 이어지면 문장에서 줄인다(2026-11-24 사용자 「가독성」)
+const LIST_MIN = 6; // 이름이 이만큼 넘게 이어지면 문장에서 줄인다
 const LIST_SHOW = 3;
 // 마지막 이름 뒤에 붙는 조사(「…안전센터에 송전선 …」)
 const LAST_NAME = /^(.+?)(에게|에서|으로|에|과|와|은|는|을|를|의|로)(?=\s)/;
@@ -258,7 +258,7 @@ function tableHTML(
   side?: Difference['side'],
   format: string = table.format,
   agencyPreview = false,
-  /** 카드 안 표(2026-11-24 사용자 「가독성」): 이름이 넷 이상인 칸은 앞 3개만 보이고 「외 N개 더 보기」 */
+  /** 카드 안 표: 이름이 넷 이상인 칸은 앞 3개만 보이고 「외 N개 더 보기」 */
   listPreview = false,
 ): string {
   const cell = (value: string, previous?: string) =>
@@ -349,8 +349,8 @@ function proseHTML(value: string, blockId: string, difference?: Difference) {
 }
 // 목록 줄이 스스로 가진 번호: ①~⑳, 「1.」 「1)」
 const OWN_NUMBER = /^\s*(?:[①-⑳]|\d+[.)])/;
-// 제안 문장마다 그 구분(즉시 · 대기 · 협의 · 요청)을 앞에 붙인다(2026-11-17 — 카드 머리에 모아 붙이면
-// 한 항목에 「즉시」와 「대기」가 함께 보여 어느 할 일이 어느 구분인지 알 수 없었다)
+// 제안 문장마다 그 구분(즉시 · 대기 · 협의 · 요청)을 앞에 붙인다. 한 항목에 여러 구분이 섞여도
+// 어느 할 일이 어느 구분인지 보이게 한다
 const CATEGORY_LABEL: Record<string, string> = {
   IMMEDIATE: '즉시',
   STANDBY: '대기',
@@ -472,7 +472,7 @@ export function sectionHTML(
             ),
           ),
         ) + (s ? listMoreHTML(s.names, blockId) : '');
-      // 그 제안의 자세한 자료(서버 2026-11-18 details): 문장 밑 「자세히 보기」, 처음엔 접힘
+      // 그 제안의 자세한 자료(details): 문장 밑 「자세히 보기」, 처음엔 접힘
       const details = block.details ?? [];
       const oldDetails = old?.type === 'paragraph' ? (old.details ?? []) : [];
       return details.length
@@ -486,7 +486,7 @@ export function sectionHTML(
             )
         : line;
     }
-    // 소제목 형식(2026-11-24) 자세히 보기의 목록 · 표는 작은 제목(caption)을 가질 수 있다
+    // 소제목 형식에서 자세히 보기의 목록 · 표는 작은 제목(caption)을 가질 수 있다
     const caption =
       (block.type === 'list' || block.type === 'table') &&
       'caption' in block &&
@@ -565,7 +565,7 @@ export function sectionHTML(
   const title = (value?: string) =>
     value?.replace(/^\s*\d+\.\s*/, '').replace(/^대응 제안$/, '제안');
   /**
-   * 소제목 형식(서버 2026-11-24 BLUF, 섹션에 kind가 있음): 「제안」(펼침 — 소제목 → 핵심 판단 근거 「…므로,」 →
+   * 소제목 형식(섹션에 kind가 있음): 「제안」(펼침 — 소제목 → 핵심 판단 근거 「…므로,」 →
    * 제안 문장(구분 태그 · 출처 번호) → 「자세히 보기」(LLM이 show로 고른 것만, 접힘)) → 「현황」(상황 · 상태 · 파악을
    * 소제목 계층으로, 접힘) → 「판단 근거」(소제목별 문장 · 출처 번호, 접힘). 소제목에 번호를 붙이지 않는다(안 나오는
    * 소제목이 있으므로). ※ 안내(notes 섹션)는 missingHTML이 「누락된 정보」로 모은다. 버전 비교(fixed)는 모두 펼쳐 그린다.
@@ -734,10 +734,10 @@ export function sectionHTML(
     .join('');
 }
 /**
- * 네 단계 제안서(서버 2026-11-17): 위 = 「현황」(상황 · 상태 · 판단, 처음엔 접힘), 아래 = 「제안」(paragraph와
+ * 네 단계 제안서: 위 = 「현황」(상황 · 상태 · 판단, 처음엔 접힘), 아래 = 「제안」(paragraph와
  * 생성 실패 안내, 처음엔 펼침), 그 밑 = 남은 목록 · 표. 카드 안에 상자를 겹치지 않고 구분선으로만 나눈다.
- * 버전 비교 화면(fixed)은 단추 없이 모두 펼쳐 그린다. fact 블록이 없는 섹션(옛 제안서 · 판정 자료 섹션)은
- * 예전처럼 블록 순서대로 그린다.
+ * 버전 비교 화면(fixed)은 단추 없이 모두 펼쳐 그린다. fact 블록이 없는 섹션(판정 자료 섹션 등)은
+ * 블록 순서대로 그린다.
  */
 function groupedHTML(
   blocks: Block[],
@@ -768,7 +768,7 @@ function groupedHTML(
   );
 }
 /**
- * 「빠진 정보」 한 곳(2026-11-18): 섹션의 ※ 안내(note)와 항목의 판단하지 않은 것(withheld)을 모아 카드 맨 아래에
+ * 「빠진 정보」 한 곳: 섹션의 ※ 안내(note)와 항목의 판단하지 않은 것(withheld)을 모아 카드 맨 아래에
  * 접어 둔다. 모을 것이 없으면 빈 글. sectionHTML(…, { gatherNotes: true })와 함께 쓴다.
  */
 export function missingHTML(
@@ -791,7 +791,7 @@ export function missingHTML(
     ),
   ];
   if (!rows.length) return '';
-  // 이름(2026-11-24 사용자): 「빠진 정보」 → 「누락된 정보」
+  // 화면에는 「누락된 정보」로 보인다
   return foldHTML(
     'proposal-missing',
     '누락된 정보',

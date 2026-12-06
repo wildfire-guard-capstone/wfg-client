@@ -6,7 +6,7 @@ import type {
   Polygon,
 } from 'geojson';
 
-/** Wire DTOs: docs API v0.5, fe6fd45. Keep string IDs and nullable values unchanged. */
+/** API 요청 · 응답 타입. 문자열 ID와 null 값은 그대로 둔다. */
 export type Id = string;
 export type DateTime = string;
 export type JsonValue =
@@ -152,7 +152,7 @@ export interface Perimeter {
   corrected_at: DateTime | null;
   area_ha: number;
 }
-/** 기관별 접수 기록 1줄(INC-02 요청 · INC-03 응답, 11/23). */
+/** 기관별 접수 기록 1줄(INC-02 요청 · INC-03 응답). */
 export interface IntakeRecord {
   id: Id;
   org_name: string;
@@ -213,7 +213,7 @@ export interface IncidentCreateRequest {
   ignition_point: Point;
   address: string;
   reported_at: DateTime;
-  /** 신고 기관명(reporter_org)과 둘 중 하나는 필수(QA 2-4). */
+  /** 신고 기관명(reporter_org)과 둘 중 하나는 필수. */
   reporter_name: string | null;
   reporter_phone: string;
   started_at?: DateTime | null;
@@ -289,7 +289,7 @@ export interface Operation {
   kind: 'PREDICTION' | 'PROPOSAL_REGENERATION';
   status: OperationStatus;
   stage: string | null;
-  /** proposal_operation_id: 예측 작업이 끝나며 넘긴 제안서 만들기 작업(서버 11/24 두 묶음). 없으면 예전 서버(제안서까지 한 작업) */
+  /** proposal_operation_id: 예측 작업이 끝나며 넘긴 제안서 만들기 작업(예측과 다른 묶음). 없으면 예측 작업이 제안서까지 만든 것 */
   result: { prediction_id?: Id; proposal_operation_id?: string; proposal_id?: Id; correction_id?: Id | null; mode?: 'LIVE' | 'DEMO_ELMFIRE' | null; predictor?: string } | null;
   error: { code: string; message: string } | null;
 }
@@ -442,15 +442,15 @@ export interface ParagraphBlock {
   action_text?: string;
   topic?: string | null;
   source?: string;
-  /** 그 제안의 자세한 자료(서버 2026-11-18): 규칙 엔진 목록 · 표. 화면은 문장 밑 「자세히 보기」 */
+  /** 그 제안의 자세한 자료: 규칙 엔진 목록 · 표. 화면은 문장 밑 「자세히 보기」 */
   details?: DetailBlock[];
-  /** 소제목 형식(서버 2026-11-24): 이 제안이 든 소제목(소제목 없는 항목은 빈 글) */
+  /** 소제목 형식: 이 제안이 든 소제목(소제목 없는 항목은 빈 글) */
   part?: string;
 }
 export type DetailBlock =
   | { type: 'list'; style: string; rows: { text: string }[]; caption?: string }
   | { type: 'table'; head: string[]; rows: string[][]; caption?: string };
-/** 소제목 형식(서버 2026-11-24 BLUF): 소제목의 「핵심 판단 근거」 — 「~므로」로 끝나는 한 구절(화면은 「…므로,」) */
+/** 소제목 형식: 소제목의 「핵심 판단 근거」 — 「~므로」로 끝나는 한 구절(화면은 「…므로,」) */
 export interface ReasonBlock {
   type: 'reason';
   text: string;
@@ -474,7 +474,7 @@ export interface DetailSetBlock {
   show: boolean;
   blocks: DetailBlock[];
 }
-/** 상황 · 상태 · 판단 문단(서버 2026-11-17 네 단계, wfg-server PR #51). 제안(paragraph) 앞에 온다. */
+/** 상황 · 상태 · 판단 문단(네 단계 제안서). 제안(paragraph) 앞에 온다. */
 export type FactStep = 'situation' | 'status' | 'judgment';
 export interface FactBlock {
   type: 'fact';
@@ -492,7 +492,7 @@ export type ProposalBlock =
   | ReasonBlock
   | BasisBlock
   | DetailSetBlock;
-/** 소제목 형식(서버 2026-11-24) 섹션 종류: facts = 현황(상황 · 상태 · 파악), part = 소제목 하나, notes = ※ 안내(누락된 정보). 예전 꼴은 없음 */
+/** 소제목 형식 섹션 종류: facts = 현황(상황 · 상태 · 파악), part = 소제목 하나, notes = ※ 안내(누락된 정보) */
 export type ProposalSectionKind = 'facts' | 'part' | 'notes';
 export interface ProposalSection {
   title: string;
@@ -668,7 +668,7 @@ export interface RiskFactor {
   name: string;
   axis: RiskAxis;
   raw_value: number | string | null;
-  /** Spec says integer; server PR #27 allows fractional averages. Never round on receipt. */
+  /** 서버는 소수 평균을 보낼 수 있다. 받을 때 반올림하지 않는다. */
   grade: number | null;
   weight: number;
   included: boolean;

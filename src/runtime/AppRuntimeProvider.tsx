@@ -50,7 +50,7 @@ export function AppRuntimeProvider({ children }: PropsWithChildren) {
   );
 }
 
-/** React events call typed actions; MapLibre and the preserved demo controller own their DOM leaves. */
+/** React 이벤트는 타입이 정해진 액션을 부른다. MapLibre와 화면 동작 모듈이 그 아래 DOM을 그린다. */
 export function useAppActions() {
   const runtime = useContext(RuntimeContext);
   if (!runtime) throw new Error('AppRuntimeProvider is required.');

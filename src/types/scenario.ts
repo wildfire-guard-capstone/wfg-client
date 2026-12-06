@@ -1,4 +1,4 @@
-/** Domain data preserved from the original v4 mock; coordinates are [longitude, latitude]. */
+/** 화면 상태의 도메인 데이터 타입. 좌표는 [경도, 위도]. */
 export type LngLat = [longitude: number, latitude: number];
 export type Ring = LngLat[];
 export type Role = 'commander' | 'viewer' | 'reporter' | 'admin';

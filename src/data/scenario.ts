@@ -1,7 +1,7 @@
 import type { Scenario } from '../types/scenario';
 
 /* =====================================================================
-   산불 대응 AI 의사결정 지원 시스템 목업 — 시나리오 데이터 (2025-03-22 의성 산불)
+   산불 대응 AI 의사결정 지원 시스템 — 화면 초기 데이터 (2025-03-22 의성 산불 기준)
    ---------------------------------------------------------------------
    real: true  → 공개 자료에서 가져온 값(출처는 note/meta.sources)
    real: false → 구하지 못해 만든 시연용 가상값
@@ -318,7 +318,7 @@ const scenarioTemplate: Scenario = {
   ],
 
   // 대응단계 판정: 표준매뉴얼 p.73 판단기준 4요소(예상 피해면적·평균풍속·예상 진화시간·시설피해) 중 가장 높은 단계
-  // 구간값은 산림재난방지법 시행령 별표(구 1·2·3단계)의 기준값을 2026 개편 체계에 대응시킨 목업 근사값
+  // 구간값은 산림재난방지법 시행령 별표(구 1·2·3단계)의 기준값을 현행 단계 체계에 대응시킨 근사값
   stage_rules: {
     area_ha: [
       { stage: '초기대응', max: 10 },
@@ -1540,7 +1540,7 @@ const scenarioTemplate: Scenario = {
   ],
 };
 
-/** Each React mount gets independent mutable demo data. */
+/** React 마운트마다 독립된 화면 상태를 만든다. */
 export function createScenario(): Scenario {
   return structuredClone(scenarioTemplate);
 }

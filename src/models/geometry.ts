@@ -2,7 +2,7 @@ import type { Geometry } from 'geojson';
 import type { LngLat, Ring, Scenario } from '../types/scenario';
 type Wind = { ms: number; dir: number };
 
-/** Original v4 synthetic geometry, in a local metric projection around the scenario origin. */
+/** 화면 기준점 주변의 지역 미터 좌표계 도형 계산. */
 export function createGeometry(origin: LngLat, model: Scenario['fire_model']) {
   const [LNG0, LAT0] = origin;
   const MX = 111320 * Math.cos((LAT0 * Math.PI) / 180),

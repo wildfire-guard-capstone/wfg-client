@@ -1,8 +1,8 @@
 import { MISSING_TEXT } from './presentation.ts';
 import type { Incident } from '../contracts.ts';
 
-/** 단계 코드를 화면 이름으로. 서버 current_stage 코드와 기존 데모 시나리오의
- * 한글 단계 이름을 모두 받는다(11/20 회의: 공식 단계는 초기·1·2단계만). */
+/** 단계 코드를 화면 이름으로. 서버 current_stage 코드와 화면 초기 데이터의
+ * 한글 단계 이름을 모두 받는다(공식 단계는 초기·1·2단계). */
 export function overviewOfficialStage(value: unknown): string {
   switch (value) {
     case 'INITIAL': case '초기': case '초기대응': return '초기';
@@ -24,7 +24,7 @@ export const STAGE_BEFORE_JUDGEMENT = '판정 전';
 export const STAGE_JUDGE_HINT = '확산 예측을 실행하면 판정됩니다';
 export const STAGE_PREVIOUS_PREDICTION = '(직전 예측 기준)';
 
-/** 산불현황 '공식 단계'(QA 3-1, 11/23). INC-03 current_stage는 서버 규칙 엔진이
+/** 산불현황 '공식 단계'. INC-03 current_stage는 서버 규칙 엔진이
  * 확산 예측(PRED-01)·정정 재생성 때 피해면적(P0·P5)·풍속·P5 안 시설 동수 중
  * 가장 높은 요소로 판정해 저장한 값이다. 첫 예측 전에는 판정하지 않은 기본값
  * (INITIAL)이라 보이지 않고 「판정 전」으로 둔다. 예측 뒤 새 실측 화선이 들어와

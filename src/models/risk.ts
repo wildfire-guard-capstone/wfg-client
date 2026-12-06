@@ -3,7 +3,7 @@ import type { Scenario } from '../types/scenario';
 export type RiskVariable = Scenario['risk_model']['vars'][number];
 export type RiskValue = string | number | null;
 
-/** Original mock grading: this does not call a prediction service. */
+/** 화면 쪽 위험도 등급 계산. 예측 서비스를 부르지 않는다. */
 export function gradeVariable(
   variable: RiskVariable,
   value: RiskValue,
