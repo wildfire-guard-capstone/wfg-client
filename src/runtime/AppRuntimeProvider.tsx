@@ -20,7 +20,7 @@ export function AppRuntimeProvider({ children }: PropsWithChildren) {
   useLayoutEffect(() => {
     const root = document.getElementById('root')!;
     let restoring = false;
-    try { restoring = import.meta.env.VITE_API_MODE === 'http' && !!browserSessionStorage()?.getItem('wfg-api-access-token'); } catch { /* Storage unavailable. */ }
+    try { restoring = (import.meta.env.VITE_API_MODE || 'http') === 'http' && !!browserSessionStorage()?.getItem('wfg-api-access-token'); } catch { /* Storage unavailable. */ }
     const previousVisibility = root.style.visibility;
     if (restoring) { root.style.visibility = 'hidden'; root.setAttribute('aria-busy', 'true'); }
     let active = true;

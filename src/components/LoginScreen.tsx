@@ -6,7 +6,6 @@ import logo from '../assets/logo.png';
 export const LoginScreen = memo(function LoginScreen() {
   const act = useAppActions();
   const demo = demoAccount(import.meta.env, 'commander');
-  const legacy = !import.meta.env.VITE_API_MODE;
   return (
     <div id="login-overlay">
       <div className="lg-top">
@@ -68,7 +67,7 @@ export const LoginScreen = memo(function LoginScreen() {
               {'아이디'}
               <input
                 id="login-id"
-                defaultValue={demo?.loginId ?? (legacy ? 'cmd01' : '')}
+                defaultValue={demo?.loginId ?? ''}
                 autoComplete="off"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') act('login');
@@ -80,7 +79,7 @@ export const LoginScreen = memo(function LoginScreen() {
               <input
                 id="login-pw"
                 type="password"
-                defaultValue={demo?.password ?? (legacy ? '1234' : '')}
+                defaultValue={demo?.password ?? ''}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') act('login');
                 }}
